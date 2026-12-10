@@ -2,6 +2,7 @@
 
 package com.freeraspkmp.api
 
+import kotlin.coroutines.cancellation.CancellationException
 import com.aheaditec.talsec.interop.TalsecApiBridge
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CoroutineScope
@@ -18,6 +19,7 @@ import kotlinx.coroutines.sync.withLock
 import com.freeraspkmp.model.config.freeraspConfig
 import com.freeraspkmp.model.FreeRaspEvent
 import com.freeraspkmp.model.RaspExecutionStateEvent
+import com.freeraspkmp.model.exception.FreeraspKMPException
 import com.freeraspkmp.ios.utils.mapStringToFreeraspEvent
 import com.freeraspkmp.ios.utils.mapStringToRaspExecutionStateEvent
 import com.freeraspkmp.ios.utils.toNativeConfig
@@ -98,9 +100,9 @@ actual object FreeraspKMP {
         println("freeraspKMP: addToWhiteList is not supported on iOS.")
     }
 
+    @Throws(FreeraspKMPException::class, CancellationException::class)
     actual suspend fun decryptPackedData(data: ByteArray): ByteArray {
-        println("freeraspKMP: decryptPackedData is not supported on iOS.")
-        return ByteArray(0)
+        throw FreeraspKMPException("freeraspKMP: decryptPackedData is not supported on iOS.")
     }
 
     actual suspend fun getAppIcon(packageName: String): String {

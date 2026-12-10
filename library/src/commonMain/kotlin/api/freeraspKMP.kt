@@ -4,6 +4,8 @@ import kotlinx.coroutines.flow.SharedFlow
 import com.freeraspkmp.model.config.freeraspConfig
 import com.freeraspkmp.model.FreeRaspEvent
 import com.freeraspkmp.model.RaspExecutionStateEvent
+import com.freeraspkmp.model.exception.FreeraspKMPException
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Singleton object providing access to freeRASP KMP functionality.
@@ -119,13 +121,16 @@ expect object FreeraspKMP {
 
     /**
      * Decrypts the packed [data] protected by a key bound to the app. The key is kept inside the SDK.
-     * Android only; on iOS, it logs a message and returns an empty array.
+     * Android only; on iOS, it throws [com.freeraspkmp.model.exception.FreeraspKMPException].
      * It does not need the SDK to be started, so it can be called before [start].
      *
      * @param data The opaque packed data to decrypt.
      * @return The decrypted data.
      * @throws [com.freeraspkmp.model.exception.FreeraspKMPException] if the input is invalid,
-     * the key decryption failed or the authentication failed. The message is the one reported by the SDK.
+     * the key decryption failed or the authentication failed (the message is the one reported by the SDK),
+     * and always on iOS, where the method is not supported. Call it inside `try/catch` in Kotlin
+     * or `do/catch` in Swift.
      */
+    @Throws(FreeraspKMPException::class, CancellationException::class)
     suspend fun decryptPackedData(data: ByteArray): ByteArray
 }

@@ -1,5 +1,6 @@
 package com.freeraspkmp.api
 
+import kotlin.coroutines.cancellation.CancellationException
 import app.talsec.rasp.security.api.Talsec
 import app.talsec.rasp.security.api.ThreatListener
 import android.annotation.SuppressLint
@@ -112,6 +113,7 @@ actual object FreeraspKMP {
         }
     }
 
+    @Throws(FreeraspKMPException::class, CancellationException::class)
     actual suspend fun decryptPackedData(data: ByteArray): ByteArray {
         return withContext(Dispatchers.Default) {
             Talsec.decryptPackedData(data).toDecryptedData()
