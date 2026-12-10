@@ -79,6 +79,7 @@ data class AndroidProtections(
     val onToggleScreenControl: () -> Unit,
     val onToggleOverlayWindows: () -> Unit,
     val onToggleOngoingCallDetection: () -> Unit,
+    val onDecryptPackedData: (onResult: (message: String, isSuccess: Boolean) -> Unit) -> Unit,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -179,7 +180,17 @@ fun SecurityDashboard(
             }
             if (androidProtections != null) {
                 item {
-                    AndroidProtectionsCard(protections = androidProtections)
+                    AndroidProtectionsCard(
+                        protections = androidProtections,
+                        onDecryptPackedData = {
+                            androidProtections.onDecryptPackedData { message, isSuccess ->
+                                showFeedback(
+                                    message,
+                                    if (isSuccess) FeedbackType.Success else FeedbackType.Error,
+                                )
+                            }
+                        },
+                    )
                 }
             }
             item {
@@ -399,7 +410,10 @@ private fun ScreenCaptureCard(
 }
 
 @Composable
-private fun AndroidProtectionsCard(protections: AndroidProtections) {
+private fun AndroidProtectionsCard(
+    protections: AndroidProtections,
+    onDecryptPackedData: () -> Unit,
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -433,6 +447,26 @@ private fun AndroidProtectionsCard(protections: AndroidProtections) {
                 checked = protections.isOngoingCallDetectionOn,
                 onToggle = protections.onToggleOngoingCallDetection,
             )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Decrypt Packed Data",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        text = "Decrypts a sample input (invalid on purpose)",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                OutlinedButton(onClick = onDecryptPackedData) {
+                    Text("Try")
+                }
+            }
         }
     }
 }
