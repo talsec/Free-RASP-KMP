@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The minimum supported iOS version is now 15.0 (previously 13.0), following the iOS SDK. `Package.swift` declares `.iOS(.v15)`
 
+#### Added
+
+- `FreeraspKMP.decryptPackedData()` to decrypt data protected by an app-bound key (Android only; on iOS it logs a message and returns an empty array)
+
 ### Android
 
 #### Added
