@@ -5,6 +5,50 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-10
+
+- Android SDK version: 20.1.0
+- iOS SDK version: 9.0.3
+
+### Kotlin Multiplatform
+
+#### Breaking
+
+- The minimum supported iOS version is now 15.0 (previously 13.0), following the iOS SDK. `Package.swift` declares `.iOS(.v15)`
+
+#### Added
+
+- `FreeraspKMP.decryptPackedData()` to decrypt data protected by an app-bound key (Android only; on iOS it throws `FreeraspKMPException`)
+
+### Android
+
+#### Added
+
+- Added `Talsec.decryptPackedData(data: ByteArray): PackedDataResult`
+
+#### Changed
+
+- `blockScreenControl` on Android 13 and lower now exposes the window as a single empty node
+- Renamed the `onMalware` callback parameter to `suspiciousApps`
+- Updated the list of revoked attestation keys (2026-12-01)
+- Updated OpenSSL to 3.5.10 and curl to 8.23.0
+
+#### Fixed
+
+- Fixed dialogs and modals shown above the activity when `blockScreenControl` and `blockScreenCapture` are enabled
+- Fixed content readability on Android 13 and lower when `blockScreenControl` is enabled
+- Fixed an ANR on Android 14+ during screenshot detection
+
+### iOS
+
+#### Breaking
+
+- The minimum supported iOS version is now 15.0 (previously 13.0)
+
+#### Fixed
+
+- Fixed screen recording not being detected on iOS 17 and earlier when the recording started before the app launched or while the app was in the background
+
 ## [3.0.0] - 2026-11-23
 
 - Android SDK version: 20.0.1
