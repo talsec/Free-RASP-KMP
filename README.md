@@ -85,24 +85,6 @@ android {
 The plugin repository is `https://europe-west3-maven.pkg.dev/talsec-artifact-repository/plugin`.
 The plugin requires Android Gradle Plugin 8.3 or newer.
 
-### Decrypting packed data (Android only)
-
-`FreeraspKMP.decryptPackedData()` decrypts packed data protected by a key bound to your app. The key is kept inside the SDK and the input is opaque to your code:
-
-```kotlin
-try {
-    val data: ByteArray = FreeraspKMP.decryptPackedData(packedData)
-} catch (e: FreeraspKMPException) {
-    // invalid input, the key decryption failed or the authentication failed
-    println(e.message)
-}
-```
-
-- It does not need `FreeraspKMP.start()` to be called first
-- It throws `FreeraspKMPException` with the message of the SDK when the data cannot be decrypted
-- It is Android only. On iOS it throws `FreeraspKMPException`, because the method is not supported there
-- From Swift, call it with `try await` inside `do/catch`
-
 # :rocket: What's New and Changelog
 
 Stay informed and make the most of freeRASP by checking out [What's New and Changelog](https://docs.talsec.app/freerasp/whats-new-and-changelog?utm_source=github)! Here, you’ll discover the latest features, enhancements, and bug fixes we’ve implemented to improve your experience across all platforms, including Android, iOS, Flutter, React Native, Capacitor, Cordova and Kotlin Multiplatform.
