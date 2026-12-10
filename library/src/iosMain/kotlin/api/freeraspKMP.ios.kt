@@ -98,6 +98,11 @@ actual object FreeraspKMP {
         println("freeraspKMP: addToWhiteList is not supported on iOS.")
     }
 
+    actual suspend fun decryptPackedData(data: ByteArray): ByteArray {
+        println("freeraspKMP: decryptPackedData is not supported on iOS.")
+        return ByteArray(0)
+    }
+
     actual suspend fun getAppIcon(packageName: String): String {
         //throw UnsupportedOperationException("freeraspKMP: getAppIcon is not supported on iOS.")
         println("freeraspKMP: getAppIcon is not supported on iOS.")

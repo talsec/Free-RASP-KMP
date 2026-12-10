@@ -116,4 +116,16 @@ expect object FreeraspKMP {
      * Stops the ongoing call detection. Android only; on iOS, it logs a message and does nothing.
      */
     suspend fun stopOngoingCallDetection()
+
+    /**
+     * Decrypts the packed [data] protected by a key bound to the app. The key is kept inside the SDK.
+     * Android only; on iOS, it logs a message and returns an empty array.
+     * It does not need the SDK to be started, so it can be called before [start].
+     *
+     * @param data The opaque packed data to decrypt.
+     * @return The decrypted data.
+     * @throws [com.freeraspkmp.model.exception.FreeraspKMPException] if the input is invalid,
+     * the key decryption failed or the authentication failed. The message is the one reported by the SDK.
+     */
+    suspend fun decryptPackedData(data: ByteArray): ByteArray
 }
