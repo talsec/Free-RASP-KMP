@@ -100,7 +100,8 @@ try {
 
 - It does not need `FreeraspKMP.start()` to be called first
 - It throws `FreeraspKMPException` with the message of the SDK when the data cannot be decrypted
-- It is Android only. On iOS it logs a message and returns an empty array
+- It is Android only. On iOS it throws `FreeraspKMPException`, because the method is not supported there
+- From Swift, call it with `try await` inside `do/catch`
 
 # :rocket: What's New and Changelog
 
