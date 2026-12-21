@@ -1,5 +1,6 @@
 package com.freeraspkmp.api
 
+import kotlin.coroutines.cancellation.CancellationException
 import app.talsec.rasp.security.api.Talsec
 import app.talsec.rasp.security.api.ThreatListener
 import android.annotation.SuppressLint
@@ -18,6 +19,7 @@ import com.freeraspkmp.model.RaspExecutionStateEvent
 import com.freeraspkmp.model.config.freeraspConfig
 import com.freeraspkmp.android.utils.AppIconUtil
 import com.freeraspkmp.android.utils.toNativeConfig
+import com.freeraspkmp.android.utils.toDecryptedData
 import com.freeraspkmp.android.providers.ContextProvider
 import app.talsec.rasp.security.api.ExternalIdResult
 import app.talsec.rasp.security.api.TalsecMode
@@ -108,6 +110,13 @@ actual object FreeraspKMP {
                 is ExternalIdResult.Success -> Unit
                 is ExternalIdResult.Error -> throw com.freeraspkmp.model.exception.FreeraspKMPException(result.errorMsg)
             }
+        }
+    }
+
+    @Throws(FreeraspKMPException::class, CancellationException::class)
+    actual suspend fun decryptPackedData(data: ByteArray): ByteArray {
+        return withContext(Dispatchers.Default) {
+            Talsec.decryptPackedData(data).toDecryptedData()
         }
     }
 

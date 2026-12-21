@@ -19,6 +19,7 @@ import com.freeraspkmp.model.config.ReasonMode
 import com.freeraspkmp.model.config.ScopeType
 import com.freeraspkmp.model.config.SuspiciousAppDetectionConfig
 import com.freeraspkmp.model.config.freeraspConfig
+import com.freeraspkmp.model.exception.FreeraspKMPException
 import com.jetbrains.example.model.initialChecks
 import com.jetbrains.example.model.toCheckId
 import com.jetbrains.example.ui.AndroidProtections
@@ -141,6 +142,17 @@ fun App() {
                                 FreeraspKMP.startOngoingCallDetection()
                             }
                             isOngoingCallDetectionOn = !isOngoingCallDetectionOn
+                        }
+                    },
+                    onDecryptPackedData = { onResult ->
+                        scope.launch {
+                            try {
+                                // A valid packed blob comes from the backend, these bytes are invalid on purpose
+                                val data = FreeraspKMP.decryptPackedData(byteArrayOf(1, 2, 3, 4))
+                                onResult("Decrypted ${data.size} bytes", true)
+                            } catch (e: FreeraspKMPException) {
+                                onResult(e.message ?: "Failed to decrypt packed data", false)
+                            }
                         }
                     },
                 )
